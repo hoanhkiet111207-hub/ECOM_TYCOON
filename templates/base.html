@@ -1,0 +1,15 @@
+<!doctype html><html lang="vi"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{% block title %}ECOM TYCOON{% endblock %}</title>
+<meta name="description" content="ECOM TYCOON - Học thương mại điện tử qua mô phỏng kinh doanh. Học, thực hành và vận hành cửa hàng trực tuyến trong môi trường mô phỏng.">
+<meta name="robots" content="index,follow">
+<link rel="canonical" href="{{ request.url }}">
+<link rel="stylesheet" href="{{ url_for('static',filename='style.css') }}">
+</head><body>
+<header class="top"><a class="brand" href="{{ url_for('home') }}">🚀 ECOM <b>TYCOON</b></a>
+<nav>{% if current_user %}<a href="{{ url_for('dashboard') }}">Tổng quan</a><a href="{{ url_for('academy') }}">Academy</a><a href="{{ url_for('market') }}">Market</a><a href="{{ url_for('store') }}">Store</a><a href="{{ url_for('orders') }}">Đơn hàng</a><a href="{{ url_for('hr') }}">Nhân sự</a><a href="{{ url_for('business') }}">Doanh nghiệp</a><a href="{{ url_for('logout') }}">Đăng xuất</a>{% else %}<a href="{{ url_for('login') }}">Đăng nhập</a><a class="navbtn" href="{{ url_for('register') }}">Bắt đầu miễn phí</a>{% endif %}</nav></header>
+<main class="container">
+{% with messages=get_flashed_messages(with_categories=true) %}{% if messages %}{% for category,message in messages %}<div class="alert {{category}}">{{message}}</div>{% endfor %}{% endif %}{% endwith %}
+{% block content %}{% endblock %}
+</main><footer>ECOM TYCOON · Học để hiểu – Chơi để trải nghiệm – Làm chủ để thành công.<br><small>Môi trường mô phỏng học tập. Không phát sinh giao dịch hoặc thanh toán thật.</small></footer>
+</body></html>

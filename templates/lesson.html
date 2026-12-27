@@ -1,0 +1,2 @@
+{% extends "base.html" %}{% block title %}{{title}} – Academy{% endblock %}{% block content %}
+<a href="{{url_for('academy')}}">← Quay lại Academy</a><div class="card lesson-detail"><span class="pill">BÀI HỌC {{lesson_id}} / 8</span><h1>{{title}}</h1><p class="lead">{{content}}</p><h3>Kiểm tra nhanh</h3><form method="post">{% for c in choices %}<label class="choice"><input type="radio" name="answer" value="{{loop.index0}}" required> {{c}}</label>{% endfor %}<button class="button">Nộp câu trả lời</button></form></div>{% endblock %}

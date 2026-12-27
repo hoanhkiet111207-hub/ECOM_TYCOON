@@ -1,0 +1,4 @@
+{% extends "base.html" %}{% block title %}ECOM Academy{% endblock %}{% block content %}
+<span class="pill">STAGE 01 · LEARN</span><h1>ECOM Academy – Lớp học cấp tốc</h1><p class="muted">Mỗi bài học gồm kiến thức ngắn và một câu hỏi kiểm tra. Trả lời đúng nhận 50 EXP và 20.000 Coin mô phỏng.</p>
+<div class="grid two">{% for l in lessons %}<article class="card lesson"><div class="lesson-num">BÀI {{loop.index}}</div><h3>{{l[0]}}</h3><p>{{l[1]}}</p>{% if loop.index in done %}<span class="badge">✓ Đã hoàn thành</span>{% else %}<a class="button small" href="{{url_for('lesson',lesson_id=loop.index)}}">Vào học →</a>{% endif %}</article>{% endfor %}</div>
+{% if done|length == 8 %}<div class="alert success">🎉 Bạn đã hoàn thành khóa học nền tảng. Hãy đến Market để thực hành!</div>{% endif %}{% endblock %}

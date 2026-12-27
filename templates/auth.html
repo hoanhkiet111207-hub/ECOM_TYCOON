@@ -1,0 +1,7 @@
+{% extends "base.html" %}{% block title %}{{'Đăng ký' if mode=='register' else 'Đăng nhập'}} – ECOM TYCOON{% endblock %}
+{% block content %}<div class="auth card"><span class="pill">ECOM TYCOON ACCOUNT</span><h1>{{'Tạo tài khoản người chơi' if mode=='register' else 'Chào mừng trở lại'}}</h1><form method="post">
+{% if mode=='register' %}<label>Họ và tên<input name="display_name" required maxlength="60"></label>{% endif %}
+<label>Tên đăng nhập<input name="username" required minlength="4" autocomplete="username"></label>
+<label>Mật khẩu<input type="password" name="password" required minlength="8" autocomplete="{{'new-password' if mode=='register' else 'current-password'}}"></label>
+<button class="button full">{{'Tạo tài khoản' if mode=='register' else 'Đăng nhập'}}</button></form>
+<p class="muted">{% if mode=='register' %}Đã có tài khoản? <a href="{{url_for('login')}}">Đăng nhập</a>{% else %}Chưa có tài khoản? <a href="{{url_for('register')}}">Đăng ký miễn phí</a>{% endif %}</p></div>{% endblock %}
